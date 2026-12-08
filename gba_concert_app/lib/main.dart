@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'screens/auth_flow_screen.dart';
+import 'screens/event_poster_data.dart';
+import 'screens/event_poster_screen.dart';
 
 void main() => runApp(const GbaApp());
 
@@ -56,6 +58,9 @@ class GbaApp extends StatelessWidget {
       theme: AppTheme.dark(),
       // builder 包裹所有路由(含 Navigator.push 的新页面)，确保每页都在手机 shell 内
       builder: (context, child) => _PhoneShell(child: child ?? const SizedBox()),
+      routes: {
+        '/poster': (_) => const EventPosterScreen(data: EventPosterData.preview),
+      },
       home: const AuthFlowScreen(),
     );
   }

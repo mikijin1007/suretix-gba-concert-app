@@ -51,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ? s.meta.split('·')[1].trim()
                           : s.meta,
                       venue: s.meta.split('·').first.trim(),
+                      ticketPrice: s.price.replaceFirst('¥', ''),
                       seed: s.seed,
                     ));
               },
@@ -504,6 +505,7 @@ class _HomeScreenState extends State<HomeScreen> {
               venueLine: '${s.city} · ${s.venue} · ${s.dateRange}',
               dateText: s.dateRange,
               venue: s.venue,
+              ticketPrice: s.fromPrice.toString(),
               seed: s.seed,
             )),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -681,15 +683,19 @@ class _HomeScreenState extends State<HomeScreen> {
     final sp = title.indexOf(' ');
     final artist = sp > 0 ? title.substring(0, sp) : title;
     final subtitle = sp > 0 ? title.substring(sp + 1) : '';
+    final schedule = (r[2] as String).split(' · ');
+    final dateText = hot ? r[6] as String : schedule.first;
+    final venue = hot ? r[7] as String : schedule.last;
     return PressableScale(
       onTap: () => AppRoute.to(
           context,
           EventIntroScreen(
             artist: artist,
             subtitle: subtitle,
-            venueLine: '${r[7]} · ${(r[6] as String).split('·').first.trim()}',
-            dateText: '${r[6]}',
-            venue: '${r[7]}',
+            venueLine: '$venue · ${dateText.split('·').first.trim()}',
+            dateText: dateText,
+            venue: venue,
+            ticketPrice: (r[3] as String).replaceFirst('¥', ''),
             seed: r[4] as int,
           )),
       child: SizedBox(

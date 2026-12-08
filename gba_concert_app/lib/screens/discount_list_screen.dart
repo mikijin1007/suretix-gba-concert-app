@@ -221,6 +221,7 @@ class _DiscountListScreenState extends State<DiscountListScreen> {
               venueLine: '${s.city} · ${s.venue} · ${s.dateRange}',
               dateText: s.dateRange,
               venue: s.venue,
+              ticketPrice: s.fromPrice.toString(),
               seed: s.seed,
             )),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

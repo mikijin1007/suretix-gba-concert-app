@@ -203,7 +203,14 @@ class _SearchScreenState extends State<SearchScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: PressableScale(
-        onTap: () => AppRoute.to(context, const EventIntroScreen()),
+        onTap: () => AppRoute.to(
+            context,
+            EventIntroScreen.fromListing(
+              title: e[0] as String,
+              venueAndDate: e[1] as String,
+              price: e[2] as int,
+              seed: e[4] as int,
+            )),
         child: Container(
           decoration: BoxDecoration(
               color: AppColors.card,

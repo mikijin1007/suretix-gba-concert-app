@@ -38,6 +38,9 @@ dependencies:
   flutter_animate: ^4.5.0
   lucide_icons_flutter: ^3.0.0
   flutter_svg: ^2.0.10+1
+  qr: ^3.0.2
+  share_plus: ^10.1.4
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +66,15 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/fonts/OFL.txt
+
+  fonts:
+    - family: SureTixPoster
+      fonts:
+        - asset: assets/fonts/SureTixPoster-Regular.otf
+          weight: 400
+        - asset: assets/fonts/SureTixPoster-Bold.otf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

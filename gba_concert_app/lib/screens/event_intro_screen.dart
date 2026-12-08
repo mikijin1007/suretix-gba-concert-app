@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'event_poster_data.dart';
+import 'event_poster_screen.dart';
 import 'package_builder_screen.dart';
 import 'hotel_detail_screen.dart';
 
@@ -14,6 +16,7 @@ class EventIntroScreen extends StatefulWidget {
   final String dateText; // 演出时间
   final String venue; // 场馆名
   final int seed; // 海报图种子
+  final String ticketPrice;
   final bool showHotel; // 是否展示「酒店住宿」标签(仅套餐入口为 true)
 
   const EventIntroScreen({
@@ -24,8 +27,29 @@ class EventIntroScreen extends StatefulWidget {
     this.dateText = '2026/08/29–31 · 20:00',
     this.venue = '启德体育园主场馆',
     this.seed = 0,
+    this.ticketPrice = '',
     this.showHotel = false,
   });
+
+  factory EventIntroScreen.fromListing({
+    required String title,
+    required String venueAndDate,
+    required int price,
+    required int seed,
+  }) {
+    final parts = venueAndDate.split(' · ');
+    final date = parts.removeLast();
+    final name = title.split(' ');
+    return EventIntroScreen(
+      artist: name.first,
+      subtitle: name.skip(1).join(' '),
+      venueLine: venueAndDate,
+      venue: parts.join(' · '),
+      dateText: date,
+      ticketPrice: price.toString(),
+      seed: seed,
+    );
+  }
 
   @override
   State<EventIntroScreen> createState() => _EventIntroScreenState();
@@ -151,10 +175,27 @@ class _EventIntroScreenState extends State<EventIntroScreen> {
             const Spacer(),
             _circleBtn(LucideIcons.heart, () {}),
             const SizedBox(width: 10),
-            _circleBtn(LucideIcons.share2, () {}),
+            Tooltip(
+              message: '分享演出海报',
+              child: _circleBtn(LucideIcons.share2, _openPoster),
+            ),
           ]),
         ),
       );
+
+  void _openPoster() {
+    // The tour and discount lists use the city/venue as their second line.
+    final locationSubtitle = widget.subtitle.endsWith(' · ${widget.venue}');
+    final data = EventPosterData(
+      artist: widget.artist,
+      subtitle: locationSubtitle ? '' : widget.subtitle,
+      venue: locationSubtitle ? widget.subtitle : widget.venue,
+      dateText: widget.dateText,
+      price: widget.ticketPrice,
+      seed: widget.seed,
+    );
+    AppRoute.to(context, EventPosterScreen(data: data));
+  }
 
   Widget _circleBtn(IconData icon, VoidCallback onTap) => PressableScale(
         onTap: onTap,
